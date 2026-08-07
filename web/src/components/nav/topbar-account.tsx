@@ -17,7 +17,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/src/components/ui/dropdown-menu";
-import { ThemeToggle } from "@/src/features/theming/ThemeToggle";
 import { cn } from "@/src/utils/tailwind";
 
 /**
@@ -75,12 +74,6 @@ export const TopbarAccount = ({ className }: { className?: string }) => {
         <DropdownMenuItem asChild>
           <Link href="/account/settings">Account settings</Link>
         </DropdownMenuItem>
-        {/* ThemeToggle stops propagation itself; keep the row from closing the
-            menu so the user can flip themes and keep the menu open. */}
-        <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-          <ThemeToggle />
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
         <DropdownMenuItem
           onClick={() => {
             signOutCleanly().catch(() => {});

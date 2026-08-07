@@ -281,7 +281,7 @@ const ChartTooltipContent = React.forwardRef<
                       !hideIndicator && (
                         <div
                           className={cn(
-                            "border-border shrink-0 rounded-[2px] bg-(--color-bg)",
+                            "border-border shrink-0 rounded-none bg-(--color-bg)",
                             {
                               "h-2.5 w-2.5": indicator === "dot",
                               // line/dashed need an explicit height: the row is

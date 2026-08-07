@@ -24,7 +24,6 @@ import { Layer } from "@/src/components/ui/layer";
 import { TopBannerProvider } from "@/src/features/top-banner";
 import { VersionUpdateBanner } from "@/src/features/version-update";
 import { AppContentWithRightDrawer } from "../right-drawer/AppContentWithRightDrawer";
-import { ThemeToggle } from "@/src/features/theming/ThemeToggle";
 import {
   getAvailableCloudRegionOptions,
   getCloudRegionAuthUrl,
@@ -160,12 +159,6 @@ export function AuthenticatedLayout({
       type: "link" as const,
       name: "Account Settings",
       href: "/account/settings",
-    },
-    {
-      type: "action" as const,
-      name: "Theme",
-      onClick: () => {},
-      content: <ThemeToggle />,
     },
     ...(hasFeaturePreviews
       ? [

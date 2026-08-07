@@ -9,22 +9,19 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* App font tokens. The typeface is deliberately DEFERRED: the app ships the
-   system stacks while the token system (families here, weight roles below,
-   text-* size+weight tokens) stays fully font-relative. Adopting a webfont
-   later = load it via next/font in a src/styles/fonts.ts (declare its vars on
-   :root from _app — next/font CSS is silently dropped in _document), prepend
-   its var to the stacks below, and retune the two weight-role numbers
-   (history: IBM Plex wanted bold 500, Inter bold 600). The theme-lab panel
-   can preview typefaces live without shipping them. Deliberately a plain
-   @theme block (not `inline`): preflight reads var(--font-sans) at runtime,
-   and only non-inline themes emit the :root custom property. `static`: emit
-   the weight-role vars even when unused in source — the theme-lab tool and
-   inline styles read them at runtime. */
+/* App font tokens. Inter is loaded via next/font/google in
+   src/styles/fonts.ts and its var declared on :root from _app.tsx (next/font
+   CSS is silently dropped in _document). The token system (families here,
+   weight roles below, text-* size+weight tokens) stays fully font-relative
+   so a future typeface swap only touches this stack + the weight-role
+   numbers (history: IBM Plex wanted bold 500, Inter bold 600). The theme-lab
+   panel can preview typefaces live without shipping them. Deliberately a
+   plain @theme block (not `inline`): preflight reads var(--font-sans) at
+   runtime, and only non-inline themes emit the :root custom property.
+   `static`: emit the weight-role vars even when unused in source — the
+   theme-lab tool and inline styles read them at runtime. */
 @theme static {
-  --font-sans:
-    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-    "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: var(--font-inter), Arial, system-ui;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
@@ -240,10 +237,10 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 0 0% 0%;
 
     --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted-foreground: 0 0% 63.1%;
     /* Faintest text tier: placeholders, disabled, hints — one step below
        muted-foreground (langfuse.com/docs has the same 4th step). NOTE: ~2.8:1
        on white — flagged in review, kept per design preference for now. */
@@ -274,8 +271,8 @@
     --border-contrast: 214.3 20% 80%;
     --input: 214.3 31.8% 91.4%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 185 100% 25.1%;
+    --primary-foreground: 0 0% 100%;
 
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
@@ -289,14 +286,13 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --ring: 215 20.2% 65.1%;
+    --ring: 185 100% 25.1%;
 
-    --primary-accent: 243 75.4% 58.6%;
+    --primary-accent: 185 100% 25.1%;
     /* Hyperlinks get their own pair (tabs/selection stay on primary-accent):
-       same lavender family as dark, but muted — links shouldn't be the
-       loudest thing on a light page — with a clearly darker hover step. */
-    --link: 246 40% 50%;
-    --link-hover: 246 55% 36%;
+       Deloitte teal accent, with the secondary teal as the hover step. */
+    --link: 185 100% 25.1%;
+    --link-hover: 185 34.1% 64.3%;
     /* Preview-deployment strip (PR previews only): soft blue tint with text
        darker than the fill, links a step brighter than body text. Values are
        the blue-100/950/200/700/800 ramp. */
@@ -362,15 +358,15 @@
     --qlang-number: 24 75% 42%;
     --qlang-keyword: 221 83% 53%;
 
-    --radius: 0.5rem;
+    --radius: 0;
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
     --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 210 40% 96.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-accent: 185 100% 25.1%;
+    --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 185 100% 25.1%;
 
     --find-match-background: 60 60% 85%;
     --find-match-selected-background: 60 100% 50%;
@@ -397,164 +393,6 @@
     --banner-offset: calc(
       env(safe-area-inset-top, 0px) + var(--banner-height, 0px)
     );
-  }
-
-  .dark {
-    /* Surface ladder — "layers become one step lighter with each added
-       layer" (Carbon's dark-theme layering model; Hex and Cloudflare Kumo
-       follow the same structure). The GLOBAL FRAME (header/sidebar chrome)
-       is the darkest tier; the content canvas sits one step above it, and
-       every stacked layer steps up from there:
-         chrome 2% < canvas 6% < card 7.5% < modal 9% < popover 12%.
-       The bottom step is the widest (chrome→canvas) — equal pp steps read
-       smaller near black, and the frame/content split carries the layout.
-       Popovers outrank modals because menus/tooltips open on top of dialogs.
-       Never paint a surface darker than what it floats above (Carbon rule).
-       --surface-code stays BELOW its surroundings — it is the one recessed
-       tier ("code is a well"). Elevation is carried by these lightness steps
-       plus hairline borders, not shadows. */
-    /* Neutral (zero-saturation) ladder — de-tinted per Trang's call after a
-       cool/neutral/warm A-B. Text hierarchy comes from the WIDE GAP between
-       tiers: emphasis 91% > body 70% > meta 54% > faint 40% (body tuned live 2026-07-16), with sidebar nav
-       dimmer than content until active. Bright tiers cap near 91% (the docs
-       site caps at 90%) — never near-white. Don't compress the ramp — the
-       gap is the hierarchy. */
-    --background: 0 0% 6%;
-    --foreground: 0 0% 70%;
-
-    --muted: 0 0% 11.6%;
-    --muted-foreground: 0 0% 54%;
-    --foreground-tertiary: 0 0% 40%;
-    --surface-code: 0 0% 2.3%;
-    --surface-code-header: 0 0% 8.2%;
-
-    --popover: 0 0% 12%;
-    --popover-foreground: var(--foreground);
-
-    --card: 0 0% 7.5%;
-    --card-foreground: var(--foreground);
-
-    --modal: 0 0% 9%;
-    --modal-foreground: var(--foreground);
-
-    --header: 0 0% 2%;
-    --header-foreground: var(--foreground);
-
-    /* Hairline must read on EVERY surface tier, including popover (12%). */
-    --border: 0 0% 15%;
-    --border-contrast: 0 0% 26%;
-    --input: 0 0% 18%;
-
-    --primary: 0 0% 90%;
-    --primary-foreground: 0 0% 3.5%;
-
-    --secondary: 0 0% 11.6%;
-    --secondary-foreground: 0 0% 88%;
-
-    --tertiary: 0 0% 16.5%;
-    --tertiary-foreground: 0 0% 88%;
-
-    /* One clear step above --popover (12%) — focus:bg-accent is the only
-       focus cue in menus/selects/⌘K, and 14.3% was a near-invisible ~1.13:1. */
-    --accent: 0 0% 18%;
-    --accent-foreground: 0 0% 91%;
-
-    --destructive: 0 78.7% 63.1%;
-    --destructive-foreground: 0 0% 100%;
-
-    --ring: 246 55% 70%;
-
-    --primary-accent: 246 55% 70%;
-    --link: 246 55% 70%;
-    --link-hover: 246 95% 85%;
-    /* Preview-deployment strip: fill is blue-500/25 precomposed over the 6%
-       canvas, border is blue-300/20 precomposed over that fill — the strip
-       needs opaque colors. Body text stays on the neutral foreground tier;
-       links are blue-400/300. */
-    --preview-banner: 217 47% 19%;
-    --preview-banner-foreground: 0 0% 70%;
-    --preview-banner-border: 215 37% 31%;
-    --preview-banner-link: 213 94% 68%;
-    --preview-banner-link-hover: 212 96% 78%;
-    --control-fill: 0 0% 78%;
-    --control-track: 0 0% 24%;
-    /* Matches --border-contrast: unchecked checkboxes/radios read by their
-       border alone; 20% was ~1.58:1 on the canvas. */
-    --control-border: 0 0% 26%;
-
-    --muted-blue: 215 95% 73.1%;
-    --muted-green: 142 76.7% 73.1%;
-    --muted-magenta: 330 76.7% 73.1%;
-    /* Stays clearly above --card so chart grids (--chart-grid) and disabled
-       badge fills stay discernible on elevated surfaces, without the harshness
-       of --border-contrast (26%). */
-    --muted-gray: 0 0% 16%;
-
-    /* Status pairs: light-* are dark tinted backgrounds (alpha baked in),
-       dark-* the readable text/icon color on them. */
-    --light-red: oklch(39.6% 0.141 25.723 / 0.7);
-    --dark-red: oklch(57.7% 0.245 27.325);
-
-    --light-yellow: oklch(55.4% 0.135 66.442 / 0.4);
-    --dark-yellow: oklch(79.5% 0.184 86.047);
-
-    --light-green: oklch(37.8% 0.077 168.94 / 0.7);
-    --dark-green: oklch(76.5% 0.177 163.223);
-
-    --light-blue: 209 45% 15%;
-    --dark-blue: 209 88% 60%;
-
-    /* accent-light-green doubles as a full-height output/diff surface
-       (PrettyJsonView), so it stays a whisper above --card, not chip-strength. */
-    --accent-light-green: 134 15% 9%;
-    --accent-dark-green: 134 50% 55%;
-
-    --accent-light-blue: 240 32.4% 13.9%;
-    --accent-dark-blue: 246 70% 76%;
-
-    /* Score-level violet + teal (see :root): dark tinted bg + bright fg. */
-    --light-violet: 258 40% 16%;
-    --dark-violet: 255 92% 76%;
-
-    --light-teal: 175 40% 12%;
-    --dark-teal: 172 66% 50%;
-
-    /* Search-bar query syntax highlighting (dark). Brighter than light so the
-       key/value read against the dark surface. See :root for the contract. */
-    --qlang-field: 255 92% 76%;
-    --qlang-value: 158 64% 52%;
-    --qlang-number: 27 96% 61%;
-    --qlang-keyword: 213 94% 68%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 2%;
-    --sidebar-foreground: 0 0% 60%;
-    --sidebar-primary: 0 0% 90%;
-    --sidebar-primary-foreground: 0 0% 3.5%;
-    --sidebar-accent: 0 0% 10%;
-    --sidebar-accent-foreground: 0 0% 91%;
-    --sidebar-border: 0 0% 12%;
-    --sidebar-ring: 246 55% 70%;
-
-    --find-match-background: 60 100% 20%;
-    --find-match-selected-background: 60 100% 50%;
-    --find-match-selected-foreground: 0 0% 0%;
-
-    --chart-1: 239 84% 58%;
-    --chart-2: 188 94% 43%;
-    --chart-3: 240 4% 46%;
-    --chart-4: 271 91% 65%;
-    --chart-5: 48 96% 47%;
-    --chart-6: 0 84% 60%;
-    --chart-7: 84 81% 44%;
-    --chart-8: 330 81% 60%;
-    --chart-grid: var(--muted-gray);
-    --color-1: oklch(66.2% 0.225 25.9);
-    --color-2: oklch(60.4% 0.26 302);
-    --color-3: oklch(69.6% 0.165 251);
-    --color-4: oklch(80.2% 0.134 225);
-    --color-5: oklch(90.7% 0.231 133);
   }
 }
 

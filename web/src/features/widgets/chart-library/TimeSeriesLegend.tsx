@@ -224,7 +224,7 @@ export function TimeSeriesLegend({
               aria-label={ariaLabel}
             >
               <div
-                className="h-2 w-2 shrink-0 rounded-[2px]"
+                className="h-2 w-2 shrink-0 rounded-none"
                 style={{ backgroundColor: item.color }}
               />
               <span className="text-muted-foreground">{item.label}</span>

@@ -4,6 +4,8 @@
 import "@/src/polyfills/crypto-random-uuid";
 
 import { type AppType } from "next/app";
+import Head from "next/head";
+import { inter } from "@/src/styles/fonts";
 import { type Session } from "next-auth";
 import { SessionProvider } from "next-auth/react";
 import { setUser } from "@sentry/nextjs";
@@ -144,49 +146,54 @@ const MyApp: AppType<{ session: Session | null }> = ({
   );
 
   return (
-    <QueryParamProvider
-      adapter={NextAdapterPages}
-      options={{ enableBatching: true }}
-    >
-      <TooltipProvider>
-        <CommandMenuProvider>
-          <PostHogProvider client={posthog}>
-            <SessionProvider
-              session={session}
-              refetchOnWindowFocus={true}
-              refetchInterval={5 * 60} // 5 minutes
-              basePath={`${env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/auth`}
-            >
-              <DetailPageListsProvider>
-                <MarkdownContextProvider>
-                  <ThemeProvider
-                    attribute="class"
-                    enableSystem
-                    disableTransitionOnChange
-                  >
-                    <ScoreCacheProvider>
-                      <CorrectionCacheProvider>
-                        <SupportDrawerProvider defaultOpen={false}>
-                          <V4MigrationPanelProvider defaultOpen={false}>
-                            <InAppAiAgentProvider defaultOpen={false}>
-                              {skipAppLayout ? (
-                                page
-                              ) : (
-                                <AppLayout>{page}</AppLayout>
-                              )}
-                            </InAppAiAgentProvider>
-                          </V4MigrationPanelProvider>
-                        </SupportDrawerProvider>
-                      </CorrectionCacheProvider>
-                    </ScoreCacheProvider>
-                  </ThemeProvider>
-                </MarkdownContextProvider>
-              </DetailPageListsProvider>
-            </SessionProvider>
-          </PostHogProvider>
-        </CommandMenuProvider>
-      </TooltipProvider>
-    </QueryParamProvider>
+    <>
+      <Head>
+        <style>{`:root { --font-inter: ${inter.style.fontFamily}; }`}</style>
+      </Head>
+      <QueryParamProvider
+        adapter={NextAdapterPages}
+        options={{ enableBatching: true }}
+      >
+        <TooltipProvider>
+          <CommandMenuProvider>
+            <PostHogProvider client={posthog}>
+              <SessionProvider
+                session={session}
+                refetchOnWindowFocus={true}
+                refetchInterval={5 * 60} // 5 minutes
+                basePath={`${env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/auth`}
+              >
+                <DetailPageListsProvider>
+                  <MarkdownContextProvider>
+                    <ThemeProvider
+                      attribute="class"
+                      forcedTheme="light"
+                      disableTransitionOnChange
+                    >
+                      <ScoreCacheProvider>
+                        <CorrectionCacheProvider>
+                          <SupportDrawerProvider defaultOpen={false}>
+                            <V4MigrationPanelProvider defaultOpen={false}>
+                              <InAppAiAgentProvider defaultOpen={false}>
+                                {skipAppLayout ? (
+                                  page
+                                ) : (
+                                  <AppLayout>{page}</AppLayout>
+                                )}
+                              </InAppAiAgentProvider>
+                            </V4MigrationPanelProvider>
+                          </SupportDrawerProvider>
+                        </CorrectionCacheProvider>
+                      </ScoreCacheProvider>
+                    </ThemeProvider>
+                  </MarkdownContextProvider>
+                </DetailPageListsProvider>
+              </SessionProvider>
+            </PostHogProvider>
+          </CommandMenuProvider>
+        </TooltipProvider>
+      </QueryParamProvider>
+    </>
   );
 };
 
