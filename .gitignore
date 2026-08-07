@@ -116,3 +116,7 @@ web/test-results/*
 
 # Superset config
 .superset/
+
+# No Work Laptop
+.scratch/
+docs/
