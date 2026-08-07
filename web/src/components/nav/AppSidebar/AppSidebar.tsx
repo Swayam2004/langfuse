@@ -16,7 +16,7 @@ import {
   SidebarRail,
 } from "@/src/components/ui/sidebar";
 import Link from "next/link";
-import { LangfuseLogo } from "@/src/components/design-system/LangfuseLogo/LangfuseLogo";
+import { env } from "@/src/env.mjs";
 import { type RouteGroup } from "@/src/components/layouts/routes";
 import {
   ArrowUp,
@@ -158,10 +158,6 @@ type AppSidebarProps = {
   user: SidebarUser;
   userMenuItems: UserNavigationItem[];
   isMobile: boolean;
-  logo: {
-    lightModeHref?: string;
-    darkModeHref?: string;
-  };
   versionState: SidebarVersionState;
   showDemoBadge: boolean;
   v4UpgradeUiEnabled: boolean;
@@ -179,7 +175,6 @@ export function AppSidebar({
   user,
   userMenuItems,
   isMobile,
-  logo,
   versionState,
   showDemoBadge,
   v4UpgradeUiEnabled,
@@ -207,10 +202,7 @@ export function AppSidebar({
       <SidebarHeader>
         <div className="flex min-h-9 min-w-0 items-center py-2 pr-2 pl-3 group-data-[collapsible=icon]:p-3">
           <Link href="/" className="flex items-center">
-            <LangfuseLogo
-              logoLightModeHref={logo.lightModeHref}
-              logoDarkModeHref={logo.darkModeHref}
-            />
+            <AppSidebarLogo />
           </Link>
           <div className="ml-auto flex min-w-0 items-center overflow-hidden pl-2 group-data-[collapsible=icon]:hidden">
             <VersionLabel state={versionState} />
@@ -246,6 +238,19 @@ export function AppSidebar({
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
+  );
+}
+
+function AppSidebarLogo() {
+  // Placeholder logo asset (web/public/icon.svg) until real Deloitte brand
+  // files are swapped in; see .scratch/deloitte-branding/issues/03-favicon-title.md.
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`${env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon.svg`}
+      alt="Logo"
+      className="h-6 w-6 shrink-0"
+    />
   );
 }
 

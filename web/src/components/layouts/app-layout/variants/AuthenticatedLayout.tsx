@@ -36,7 +36,6 @@ import dynamic from "next/dynamic";
 import { ControlledFeaturePreviewModal } from "@/src/features/feature-previews/components/ControlledFeaturePreviewModal";
 import { InAppAgentWindowHost } from "@/src/features/in-app-agent/components/InAppAgentWindowHost";
 import { useV4UpgradeUiEnabled } from "@/src/features/v4-migration/useV4UpgradeUiEnabled";
-import { useUiCustomization } from "@/src/ee/features/ui-customization/useUiCustomization";
 import { api } from "@/src/utils/api";
 import { usePlan } from "@/src/features/entitlements/hooks";
 import { env } from "@/src/env.mjs";
@@ -272,7 +271,6 @@ function ConnectedAppSidebar({
   routerProjectId?: string;
 }) {
   const { isMobile } = useSidebar();
-  const uiCustomization = useUiCustomization();
   const v4UpgradeUiEnabled = useV4UpgradeUiEnabled();
   const plan = usePlan();
   const capture = usePostHogClientCapture();
@@ -339,10 +337,6 @@ function ConnectedAppSidebar({
       user={user}
       userMenuItems={userMenuItems}
       isMobile={isMobile}
-      logo={{
-        lightModeHref: uiCustomization?.logoLightModeHref,
-        darkModeHref: uiCustomization?.logoDarkModeHref,
-      }}
       versionState={versionState}
       v4UpgradeUiEnabled={v4UpgradeUiEnabled}
       notificationState={{

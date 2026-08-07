@@ -51,7 +51,6 @@ const meta = preview.meta({
       { type: "action", name: "Sign out", onClick: fn() },
     ] satisfies AppSidebarProps["userMenuItems"],
     isMobile: false,
-    logo: {},
     versionState: {
       deployment: "cloud",
     } satisfies VersionState,
