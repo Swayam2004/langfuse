@@ -264,10 +264,12 @@ def trace_score(
     name: str,
     value: Union[float, str, bool],
     trace_id: Optional[str] = None,
+    observation_id: Optional[str] = None,
+    session_id: Optional[str] = None,
     data_type: ScoreDataType = "NUMERIC",
     comment: Optional[str] = None,
 ) -> None:
-    """Attach a score to a trace.
+    """Attach a score to a trace, a single step within it, or a session.
 
     Maps to Langfuse SCORE concept - quantitative or qualitative evaluations
     of agent performance. Can be used for accuracy, relevance, success metrics,
@@ -277,6 +279,10 @@ def trace_score(
         name: Name of the score (e.g., "accuracy", "relevance", "success")
         value: Score value (numeric, boolean, or categorical)
         trace_id: Trace ID to attach score to (if None, uses current trace)
+        observation_id: Optional observation (step) ID for a per-step score —
+            e.g. one hallucination-detection verdict per reasoning step,
+            rather than one verdict for the whole trace
+        session_id: Optional session ID for a session-level score
         data_type: Type of score ("NUMERIC", "BOOLEAN", "CATEGORICAL")
         comment: Optional comment or explanation
         source: Optional source of the score (e.g., "evaluation_function", "human_rating")
@@ -289,6 +295,16 @@ def trace_score(
             value=0.95,
             comment="Generated SQL executed successfully"
         )
+
+        # Attach a per-step hallucination verdict
+        trace_score(
+            name="hallucination",
+            value=True,
+            trace_id=trace_id,
+            observation_id=step_observation_id,
+            data_type="BOOLEAN",
+            comment="Output claims a value the tool explicitly marked unsupported",
+        )
         ```
     """
     if not _tracing_context.enabled or _tracing_context.client is None:
@@ -300,6 +316,8 @@ def trace_score(
 
         score_data = {
             "trace_id": trace_id,
+            "observation_id": observation_id,
+            "session_id": session_id,
             "name": name,
             "value": numeric_value,
             "data_type": data_type,

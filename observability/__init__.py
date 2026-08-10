@@ -71,6 +71,9 @@ from .client import (
 # Config exports
 from .config import observability_settings
 
+# Framework integrations (native instrumentation wiring, not primitives-based)
+from .integrations.strands import configure_strands_tracing
+
 __all__ = [
     # Legacy interface
     "langfuse_tracer",
@@ -98,4 +101,7 @@ __all__ = [
     
     # Config
     "observability_settings",
+
+    # Framework integrations
+    "configure_strands_tracing",
 ]

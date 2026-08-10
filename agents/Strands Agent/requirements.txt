@@ -1,0 +1,4 @@
+strands-agents[otel]>=1.51.0
+litellm>=1.91.0
+langfuse>=3.0.0
+python-dotenv>=1.0.1

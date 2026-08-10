@@ -7,3 +7,7 @@ packages/shared/src/in-app-agent/server/skills/generated/raw
 
 # Local, untracked screenshot/review archives
 .screenshots-review
+
+# External reference agent implementations (not part of the Langfuse
+# platform codebase; kept as-is with their own tooling conventions)
+agents/
