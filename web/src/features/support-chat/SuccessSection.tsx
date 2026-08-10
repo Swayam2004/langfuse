@@ -28,7 +28,7 @@ export function SuccessSection({ onAnother }: { onAnother: () => void }) {
 
       <Separator />
 
-      <IntroSection onStartForm={() => onAnother()} />
+      <IntroSection />
     </div>
   );
 }

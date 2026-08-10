@@ -278,12 +278,12 @@ export function getTwoScoreChartConfig(
 /**
  * Base colors for score analytics
  * Score 1: Blue (chart-3)
- * Score 2: Yellow (chart-2)
+ * Score 2: Green (chart-2)
  * These are the single source of truth for score colors
  */
 export const SCORE_BASE_COLORS = {
   score1: "hsl(var(--chart-3))", // blue
-  score2: "hsl(var(--chart-2))", // yellow
+  score2: "hsl(var(--chart-2))", // green
 } as const;
 
 /**
@@ -295,11 +295,11 @@ export const SCORE_BASE_COLORS = {
 function extractHslToHex(cssVar: string): string {
   // Fallback colors if CSS variable extraction fails
   const fallbacks: Record<string, string> = {
-    "hsl(var(--chart-1))": "#f97316", // orange
-    "hsl(var(--chart-2))": "#eab308", // yellow
-    "hsl(var(--chart-3))": "#3b82f6", // blue
-    "hsl(var(--chart-4))": "#8b5cf6", // purple
-    "hsl(var(--chart-5))": "#ec4899", // pink
+    "hsl(var(--chart-1))": "#00929f", // teal
+    "hsl(var(--chart-2))": "#6cb35d", // green
+    "hsl(var(--chart-3))": "#135298", // blue
+    "hsl(var(--chart-4))": "#45c1b4", // light cyan-teal
+    "hsl(var(--chart-5))": "#5c5db1", // violet-blue
   };
 
   // Return fallback if available
@@ -325,8 +325,8 @@ function extractHslToHex(cssVar: string): string {
     }
   }
 
-  // Ultimate fallback - blue
-  return "#3b82f6";
+  // Ultimate fallback - brand teal (--chart-1)
+  return "#00929f";
 }
 
 /**

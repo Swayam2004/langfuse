@@ -372,14 +372,14 @@
     --find-match-selected-background: 60 100% 50%;
     --find-match-selected-foreground: 0 0% 0%;
 
-    --chart-1: 239 84% 58%;
-    --chart-2: 188 94% 43%;
-    --chart-3: 240 4% 46%;
-    --chart-4: 271 91% 65%;
-    --chart-5: 48 96% 47%;
-    --chart-6: 0 84% 60%;
-    --chart-7: 84 81% 44%;
-    --chart-8: 330 81% 60%;
+    --chart-1: 185 100% 31%;
+    --chart-2: 110 36% 53%;
+    --chart-3: 212 78% 34%;
+    --chart-4: 174 50% 51%;
+    --chart-5: 239 35% 53%;
+    --chart-6: 60 71% 39%;
+    --chart-7: 196 100% 29%;
+    --chart-8: 152 44% 46%;
     --chart-grid: var(--muted-gray);
     --color-1: oklch(66.2% 0.225 25.9);
     --color-2: oklch(60.4% 0.26 302);
@@ -480,6 +480,34 @@
   input[type="number"].appearance-none {
     -moz-appearance: textfield;
     appearance: none;
+  }
+
+  /* Deloitte scrollbar spec: thin thumb, transparent track, no buttons.
+     Thumb stays pill-rounded even under --radius: 0 — the one deliberate
+     exception, per the mentor's screenshot/spec. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #e6fbf7 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #e6fbf7;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
   }
 }
 

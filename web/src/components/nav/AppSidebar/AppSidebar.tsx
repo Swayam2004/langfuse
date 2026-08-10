@@ -26,13 +26,8 @@ import {
   ChevronDownIcon,
   ExternalLink,
   Grid2X2,
-  HardDriveDownload,
-  Info,
-  Map,
-  Newspaper,
   X,
 } from "lucide-react";
-import { SiGithub } from "react-icons/si";
 import { VERSION } from "@/src/constants";
 import {
   DropdownMenu,
@@ -595,6 +590,17 @@ const VersionLabel = ({ state }: { state: SidebarVersionState }) => {
     return assertUnreachable(update.updateType);
   }, [update]);
 
+  if (state.deployment !== "self-hosted") {
+    return (
+      <span
+        className="text-muted-foreground max-w-full truncate text-[0.625rem]"
+        title={versionText}
+      >
+        {versionText}
+      </span>
+    );
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -641,15 +647,6 @@ const VersionLabel = ({ state }: { state: SidebarVersionState }) => {
             <DropdownMenuSeparator />
           </>
         )}
-        <DropdownMenuItem asChild>
-          <Link
-            href="https://github.com/langfuse/langfuse/releases"
-            target="_blank"
-          >
-            <SiGithub size={16} className="mr-2" />
-            Releases
-          </Link>
-        </DropdownMenuItem>
         {state.deployment === "self-hosted" && (
           <DropdownMenuItem asChild>
             <Link href="/background-migrations">
@@ -664,40 +661,6 @@ const VersionLabel = ({ state }: { state: SidebarVersionState }) => {
               )}
             </Link>
           </DropdownMenuItem>
-        )}
-        <DropdownMenuItem asChild>
-          <Link href="https://langfuse.com/changelog" target="_blank">
-            <Newspaper size={16} className="mr-2" />
-            Changelog
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="https://langfuse.com/roadmap" target="_blank">
-            <Map size={16} className="mr-2" />
-            Roadmap
-          </Link>
-        </DropdownMenuItem>
-        {state.deployment === "self-hosted" && (
-          <DropdownMenuItem asChild>
-            <Link href="https://langfuse.com/pricing-self-host" target="_blank">
-              <Info size={16} className="mr-2" />
-              Compare Versions
-            </Link>
-          </DropdownMenuItem>
-        )}
-        {update && (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <Link
-                href="https://langfuse.com/docs/deployment/self-host#update"
-                target="_blank"
-              >
-                <HardDriveDownload size={16} className="mr-2" />
-                Update
-              </Link>
-            </DropdownMenuItem>
-          </>
         )}
       </DropdownMenuContent>
     </DropdownMenu>

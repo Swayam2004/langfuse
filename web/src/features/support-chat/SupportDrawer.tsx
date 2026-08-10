@@ -96,9 +96,7 @@ const SupportDrawerContent = ({
         <div className="px-2 py-1">
           <div className="bg-background h-full">
             <div className="p-2">
-              {currentMode === "intro" && (
-                <IntroSection onStartForm={() => setCurrentMode("form")} />
-              )}
+              {currentMode === "intro" && <IntroSection />}
               {currentMode === "form" && (
                 <SupportFormSection
                   onSuccess={() => setCurrentMode("success")}

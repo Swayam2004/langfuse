@@ -20,7 +20,7 @@ import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePos
 
 type SupportType = "in-app-support" | "custom" | "community";
 
-export function IntroSection({ onStartForm }: { onStartForm: () => void }) {
+export function IntroSection() {
   const uiCustomization = useUiCustomization();
   const { isLangfuseCloud } = useLangfuseCloudRegion();
   const capture = usePostHogClientCapture();
@@ -148,25 +148,6 @@ export function IntroSection({ onStartForm }: { onStartForm: () => void }) {
                 </Button>
               </>
             )}
-          </div>
-
-          <Separator />
-        </>
-      )}
-
-      {supportType === "in-app-support" && (
-        <>
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-2 text-base font-bold">
-              <LifeBuoy className="h-4 w-4" /> Email a Support Engineer
-            </div>
-            <p className="text-muted-foreground text-sm">
-              Ask AI & Docs did not unblock you? One of our support engineers
-              will help you get unblocked.
-            </p>
-            <Button variant="outline" onClick={onStartForm}>
-              Email a Support Engineer
-            </Button>
           </div>
 
           <Separator />
