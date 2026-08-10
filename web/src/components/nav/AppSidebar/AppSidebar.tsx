@@ -237,15 +237,23 @@ export function AppSidebar({
 }
 
 function AppSidebarLogo() {
-  // Placeholder logo asset (web/public/icon.svg) until real Deloitte brand
-  // files are swapped in; see .scratch/deloitte-branding/issues/03-favicon-title.md.
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`${env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon.svg`}
-      alt="Logo"
-      className="h-6 w-6 shrink-0"
-    />
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`${env.NEXT_PUBLIC_BASE_PATH ?? ""}/deloitte_black.svg`}
+        alt="Deloitte"
+        className="h-5 w-auto max-w-[7.5rem] shrink-0 group-data-[collapsible=icon]:hidden"
+      />
+      {/* Compact mark for the collapsed icon rail, where the full wordmark
+          doesn't fit. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`${env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon.svg`}
+        alt="Deloitte"
+        className="hidden h-6 w-6 shrink-0 group-data-[collapsible=icon]:block"
+      />
+    </>
   );
 }
 

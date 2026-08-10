@@ -15,7 +15,10 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "bg-muted text-muted-foreground inline-flex h-8 items-center justify-center rounded-md p-1",
+      // MUI Tabs convention: bordered container, scrollable overflow (no
+      // separate indicator bar — the active trigger's own background/shadow
+      // already reads as the selected state).
+      "bg-muted text-muted-foreground border-border inline-flex h-8 items-center justify-center overflow-x-auto rounded-sm border p-1",
       className,
     )}
     {...props}
