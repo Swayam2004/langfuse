@@ -20,6 +20,7 @@ import {
   ClipboardPen,
   Clock,
   Beaker,
+  Ghost,
 } from "lucide-react";
 import { type ReactNode } from "react";
 import { type Entitlement } from "@/src/features/entitlements/constants/entitlements";
@@ -160,6 +161,13 @@ export const ROUTES: Route[] = [
     group: RouteGroup.Evaluation,
     section: RouteSection.Main,
     icon: SquarePercent,
+  },
+  {
+    title: "Hallucination Detection",
+    pathname: `/project/[projectId]/hallucination-detection`,
+    group: RouteGroup.Evaluation,
+    section: RouteSection.Main,
+    icon: Ghost,
   },
   {
     title: "Evaluators",
