@@ -83,6 +83,9 @@ export const projectScopes = [
 
   "monitors:read",
   "monitors:CUD",
+
+  "skills:read",
+  "skills:create",
 ] as const;
 
 // type string of all Resource:Action, e.g. "members:read"
@@ -146,6 +149,8 @@ export const projectRoleAccessRights: Record<Role, ProjectScope[]> = {
     "automations:read",
     "monitors:read",
     "monitors:CUD",
+    "skills:read",
+    "skills:create",
   ],
   ADMIN: [
     "project:read",
@@ -203,6 +208,8 @@ export const projectRoleAccessRights: Record<Role, ProjectScope[]> = {
     "automations:read",
     "monitors:read",
     "monitors:CUD",
+    "skills:read",
+    "skills:create",
   ],
   MEMBER: [
     "project:read",
@@ -247,6 +254,8 @@ export const projectRoleAccessRights: Record<Role, ProjectScope[]> = {
     "automations:read",
     "monitors:read",
     "monitors:CUD",
+    "skills:read",
+    "skills:create",
   ],
   VIEWER: [
     "project:read",
@@ -267,6 +276,8 @@ export const projectRoleAccessRights: Record<Role, ProjectScope[]> = {
     "TableViewPresets:read",
     "automations:read",
     "monitors:read",
+    "skills:read",
+    "skills:create",
   ],
   NONE: [],
 };

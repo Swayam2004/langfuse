@@ -33,6 +33,8 @@ this.
 | Async parents whose subtree outlives their own span (subtree wall-clock duration badge) | add `--async-parents` to `trace-tree` (root + hub end immediately while children keep running)                                                                                                                                       |
 | A realistic agent flow over a timeline (graph view + scrubbable timeline)               | `pnpm run seed -- agent-timeline --turns 6 --v4` (LangGraph refine loop planner→retriever→generator→critic→loop, staggered in time; add `--timing-only` for the pure timing fallback)                                                |
 | A demo-grade, real-looking agent trace (videos, screenshots, docs)                      | `pnpm run seed -- support-agent --v4 --id-prefix <hex>` (one fixed, fully handcrafted support-copilot refund run: guardrails, parallel context fan-out, 3-turn ReAct loop with real payloads/costs; deterministic — reseed with a FRESH prefix for a clean take; the prefix is the trace id, so a hex prefix reads like production) |
+| Several distinctly-named agents for the Agents Tab fleet (not one agent run many times)  | `pnpm run seed -- agent-fleet --v4` (4 fixed, handcrafted traces — Invoice Reconciliation Agent, Contract Review Workflow, Meeting Notes Summarizer, Onboarding Assistant — spread over the last few days; deterministic, no provider keys) |
+| Skill registry rows for the Skills Tab (Postgres, not ClickHouse)                        | `pnpm run seed -- skills` (13 agent-skill definitions modeled on real, verified public sources — Anthropic's official Claude Skills repo, LangGraph docs, AWS Strands Agents repos, the ReAct paper, MCP reference servers, LlamaHub — spanning LangGraph/Strands/ReAct/Workflow and Research/Retrieval/Planning/Tool Use; upserts by `(projectId, name)`, safe to re-run) |
 | A plain trace with no agentic types (collapsed-by-default graph panel)                  | add `--plain` to `trace-tree` (SPAN/GENERATION/EVENT only)                                                                                                                                                                           |
 | An extremely DEEP single-chain trace (tree depth = observation count; layout stress)    | `pnpm run seed -- deep-chain --v4` (1401 sequential generations, each the sole child of the previous — the mis-parented-instrumentation shape from LFE-10959 that collapses tree/timeline layouts; `--observations N` to change depth)                                                                                              |
 | A super tough session (v3 legacy session view)                                          | `pnpm run seed -- long-session --traces 300 --observations-per-trace 8`                                                                                                                                                              |
@@ -51,9 +53,9 @@ this.
 ## Contract
 
 - Last stdout line is a JSON summary: `traceIds`, `sessionIds`, `counts`,
-  `verified` (ClickHouse readback), `links` (UI deep links). Use `--json` to
-  suppress progress logs. Non-zero exit = data did not land; the error
-  includes a `fix:` line.
+  `verified` (post-write readback — ClickHouse for most scenarios, Postgres
+  for `skills`), `links` (UI deep links). Use `--json` to suppress progress
+  logs. Non-zero exit = data did not land; the error includes a `fix:` line.
 - Deterministic: same `--seed` (default 42) and flags → same ids (ids never
   contain dates), with timestamps anchored to the current UTC day. Re-running
   within the same day overwrites in place; a later-day re-run updates the

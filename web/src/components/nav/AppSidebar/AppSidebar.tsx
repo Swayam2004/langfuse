@@ -19,16 +19,12 @@ import Link from "next/link";
 import { env } from "@/src/env.mjs";
 import { type RouteGroup } from "@/src/components/layouts/routes";
 import {
-  ArrowUp,
-  ArrowUp10,
-  BadgeCheck,
   ChevronsUpDown,
   ChevronDownIcon,
   ExternalLink,
   Grid2X2,
   X,
 } from "lucide-react";
-import { VERSION } from "@/src/constants";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -42,8 +38,6 @@ import {
   DropdownMenuTrigger,
 } from "@/src/components/ui/dropdown-menu";
 import { Button } from "@/src/components/ui/button";
-import { StatusBadge } from "@/src/components/ui/StatusBadge/StatusBadge";
-import { planLabels, type Plan } from "@langfuse/shared";
 import {
   Avatar,
   AvatarFallback,
@@ -63,35 +57,6 @@ import { SIDEBAR_NOTIFICATIONS, type SidebarNotification } from "./utils";
 import { useOrgProjectSwitchPaths } from "@/src/features/projects/hooks";
 
 const TWO_WEEKS_MS = 14 * 24 * 60 * 60 * 1000;
-
-type SelfHostedPlan = Extract<Plan, "oss" | `self-hosted:${string}`>;
-
-type SidebarVersionState =
-  | { deployment: "cloud" }
-  | {
-      deployment: "self-hosted";
-      plan: SelfHostedPlan;
-      release:
-        | { status: "current" }
-        | {
-            status: "update-available";
-            updateType: "major" | "minor" | "patch";
-            latestRelease: string;
-          };
-      migration: { status: "idle" } | { status: "in-progress"; phase: string };
-    };
-
-const selfHostedPlanLabels = {
-  oss: { short: "OSS", long: "Open Source" },
-  "self-hosted:pro": {
-    short: "Pro",
-    long: planLabels["self-hosted:pro"],
-  },
-  "self-hosted:enterprise": {
-    short: "EE",
-    long: planLabels["self-hosted:enterprise"],
-  },
-} satisfies Record<SelfHostedPlan, { short: string; long: string }>;
 
 type UserNavigationItemBase = {
   name: string;
@@ -153,7 +118,6 @@ type AppSidebarProps = {
   user: SidebarUser;
   userMenuItems: UserNavigationItem[];
   isMobile: boolean;
-  versionState: SidebarVersionState;
   showDemoBadge: boolean;
   v4UpgradeUiEnabled: boolean;
   notificationState: SidebarNotificationState;
@@ -170,7 +134,6 @@ export function AppSidebar({
   user,
   userMenuItems,
   isMobile,
-  versionState,
   showDemoBadge,
   v4UpgradeUiEnabled,
   notificationState,
@@ -199,9 +162,6 @@ export function AppSidebar({
           <Link href="/" className="flex items-center">
             <AppSidebarLogo />
           </Link>
-          <div className="ml-auto flex min-w-0 items-center overflow-hidden pl-2 group-data-[collapsible=icon]:hidden">
-            <VersionLabel state={versionState} />
-          </div>
         </div>
         <div className="h-1 flex-1 border-b" />
         {showDemoBadge && <DemoBadge />}
@@ -569,108 +529,5 @@ const DemoBadge = () => {
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
-  );
-};
-
-const VersionLabel = ({ state }: { state: SidebarVersionState }) => {
-  const selfHostedPlanLabel =
-    state.deployment === "self-hosted"
-      ? selfHostedPlanLabels[state.plan]
-      : null;
-  const backgroundMigrationStatus =
-    state.deployment === "self-hosted" &&
-    state.migration.status === "in-progress"
-      ? state.migration.phase
-      : null;
-  const update =
-    state.deployment === "self-hosted" &&
-    state.release.status === "update-available"
-      ? state.release
-      : null;
-  const versionText = `${VERSION}${
-    selfHostedPlanLabel ? ` ${selfHostedPlanLabel.short}` : ""
-  }`;
-  const color = React.useMemo(() => {
-    if (!update) return undefined;
-    if (update.updateType === "major") return "text-dark-red";
-    if (update.updateType === "minor") return "text-dark-yellow";
-    if (update.updateType === "patch") return undefined;
-    return assertUnreachable(update.updateType);
-  }, [update]);
-
-  if (state.deployment !== "self-hosted") {
-    return (
-      <span
-        className="text-muted-foreground max-w-full truncate text-[0.625rem]"
-        title={versionText}
-      >
-        {versionText}
-      </span>
-    );
-  }
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="xs"
-          className="h-5 max-w-full min-w-0 py-0.5 text-[0.625rem]"
-        >
-          <span className="truncate" title={versionText}>
-            {versionText}
-          </span>
-          {backgroundMigrationStatus && (
-            <StatusBadge
-              type={backgroundMigrationStatus}
-              showText={false}
-              variant="transparent"
-            />
-          )}
-          {update && !backgroundMigrationStatus && (
-            <ArrowUp className={`h-3 w-3 ${color}`} />
-          )}
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent onClick={(e) => e.stopPropagation()}>
-        {update ? (
-          <>
-            <DropdownMenuLabel>
-              New {update.updateType} version: {update.latestRelease}
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-          </>
-        ) : state.deployment === "self-hosted" ? (
-          <>
-            <DropdownMenuLabel>This is the latest release</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-          </>
-        ) : null}
-        {selfHostedPlanLabel && (
-          <>
-            <DropdownMenuLabel className="flex items-center font-normal">
-              <BadgeCheck size={16} className="mr-2" />
-              {selfHostedPlanLabel.long}
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-          </>
-        )}
-        {state.deployment === "self-hosted" && (
-          <DropdownMenuItem asChild>
-            <Link href="/background-migrations">
-              <ArrowUp10 size={16} className="mr-2" />
-              Background Migrations
-              {backgroundMigrationStatus && (
-                <StatusBadge
-                  type={backgroundMigrationStatus}
-                  showText={false}
-                  variant="transparent"
-                />
-              )}
-            </Link>
-          </DropdownMenuItem>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
   );
 };

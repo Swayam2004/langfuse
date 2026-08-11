@@ -7,7 +7,6 @@ import { SidebarInset, SidebarProvider } from "@/src/components/ui/sidebar";
 import { AppSidebar } from "./AppSidebar";
 
 type AppSidebarProps = ComponentProps<typeof AppSidebar>;
-type VersionState = AppSidebarProps["versionState"];
 type NotificationState = AppSidebarProps["notificationState"];
 
 const meta = preview.meta({
@@ -40,9 +39,6 @@ const meta = preview.meta({
       { type: "action", name: "Sign out", onClick: fn() },
     ] satisfies AppSidebarProps["userMenuItems"],
     isMobile: false,
-    versionState: {
-      deployment: "cloud",
-    } satisfies VersionState,
     showDemoBadge: false,
     v4UpgradeUiEnabled: true,
     notificationState: {
@@ -74,58 +70,6 @@ const SidebarStory = ({
 );
 
 export const Default = meta.story({});
-
-export const CurrentOpenSource = meta.story({
-  args: {
-    versionState: {
-      deployment: "self-hosted",
-      plan: "oss",
-      release: { status: "current" },
-      migration: { status: "idle" },
-    },
-  },
-});
-
-export const UpdateAvailable = meta.story({
-  args: {
-    versionState: {
-      deployment: "self-hosted",
-      plan: "self-hosted:pro",
-      release: {
-        status: "update-available",
-        updateType: "minor",
-        latestRelease: "3.128.0",
-      },
-      migration: { status: "idle" },
-    },
-  },
-});
-
-export const MigrationInProgress = meta.story({
-  args: {
-    versionState: {
-      deployment: "self-hosted",
-      plan: "self-hosted:enterprise",
-      release: { status: "current" },
-      migration: { status: "in-progress", phase: "running" },
-    },
-  },
-});
-
-export const UpdateDuringMigration = meta.story({
-  args: {
-    versionState: {
-      deployment: "self-hosted",
-      plan: "self-hosted:enterprise",
-      release: {
-        status: "update-available",
-        updateType: "major",
-        latestRelease: "4.0.0",
-      },
-      migration: { status: "in-progress", phase: "pending" },
-    },
-  },
-});
 
 export const MobileNavigation = meta.story({
   args: {

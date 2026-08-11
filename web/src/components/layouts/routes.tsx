@@ -21,6 +21,8 @@ import {
   Clock,
   Beaker,
   Ghost,
+  Blocks,
+  Bot,
 } from "lucide-react";
 import { type ReactNode } from "react";
 import { type Entitlement } from "@/src/features/entitlements/constants/entitlements";
@@ -42,7 +44,7 @@ export enum RouteSection {
 
 export enum RouteGroup {
   Observability = "Observability",
-  PromptManagement = "Prompt Management",
+  PromptManagement = "Toolkit",
   Evaluation = "Evaluation",
 }
 
@@ -106,6 +108,13 @@ export const ROUTES: Route[] = [
     section: RouteSection.Main,
   },
   {
+    title: "Agents",
+    icon: Bot,
+    group: RouteGroup.Observability,
+    section: RouteSection.Main,
+    pathname: `/project/[projectId]/agents`,
+  },
+  {
     title: "Tracing",
     icon: ListTree,
     productModule: "tracing",
@@ -152,6 +161,14 @@ export const ROUTES: Route[] = [
     pathname: "/project/[projectId]/playground",
     icon: TerminalIcon,
     productModule: "playground",
+    group: RouteGroup.PromptManagement,
+    section: RouteSection.Main,
+  },
+  {
+    title: "Skills",
+    pathname: "/project/[projectId]/skills",
+    icon: Blocks,
+    projectRbacScopes: ["skills:read"],
     group: RouteGroup.PromptManagement,
     section: RouteSection.Main,
   },

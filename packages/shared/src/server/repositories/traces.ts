@@ -612,6 +612,79 @@ export const getTracesGroupedByName = async (
   });
 };
 
+// Agents Tab derives its "connected agents" list live from distinct trace
+// names (see .scratch/demo-feature-tabs/issues/02-agent-definition-scope.md)
+// rather than a registered-agent concept. 7-day lookback mirrors the Prompt
+// Registry's `numberOfObservations (7d)` convention and comfortably covers
+// the demo's seed data (spread over the last few days).
+const AGENTS_OVERVIEW_LOOKBACK_INTERVAL = "INTERVAL 7 DAY";
+
+type AgentOverviewClickhouseRow = {
+  name: string;
+  trace_count: string;
+  last_seen_at: string;
+  avg_latency_ms: number | null;
+  p95_latency_ms: number | null;
+  error_count: string;
+};
+
+export type AgentOverviewRow = {
+  name: string;
+  traceCount: number;
+  lastSeenAt: Date;
+  avgLatencyMs: number | null;
+  p95LatencyMs: number | null;
+  errorCount: number;
+};
+
+export const getAgentsOverview = async (
+  projectId: string,
+): Promise<AgentOverviewRow[]> => {
+  const query = `
+    WITH observation_stats AS (
+      SELECT
+        trace_id,
+        date_diff('millisecond', least(min(start_time), min(end_time)), greatest(max(start_time), max(end_time))) as latency_milliseconds,
+        countIf(level = 'ERROR') > 0 as has_error
+      FROM observations
+      WHERE project_id = {projectId: String}
+      AND start_time >= now() - ${AGENTS_OVERVIEW_LOOKBACK_INTERVAL} - ${OBSERVATIONS_TO_TRACE_INTERVAL}
+      GROUP BY trace_id
+    )
+    SELECT
+      t.name as name,
+      count(*) as trace_count,
+      max(t.timestamp) as last_seen_at,
+      avg(os.latency_milliseconds) as avg_latency_ms,
+      quantile(0.95)(os.latency_milliseconds) as p95_latency_ms,
+      countIf(os.has_error = 1) as error_count
+    FROM traces t
+    LEFT JOIN observation_stats os ON os.trace_id = t.id
+    WHERE t.project_id = {projectId: String}
+    AND t.name IS NOT NULL
+    AND t.timestamp >= now() - ${AGENTS_OVERVIEW_LOOKBACK_INTERVAL}
+    GROUP BY t.name
+    ORDER BY trace_count desc
+    LIMIT 1000
+  `;
+
+  const rows = await queryClickhouse<AgentOverviewClickhouseRow>({
+    query,
+    params: { projectId },
+    tags: { projectId, route: "agents-overview" },
+    preferredClickhouseService: "ReadOnly",
+  });
+
+  return rows.map((row) => ({
+    name: row.name,
+    traceCount: Number(row.trace_count),
+    lastSeenAt: parseClickhouseUTCDateTimeFormat(row.last_seen_at),
+    avgLatencyMs: row.avg_latency_ms,
+    p95LatencyMs: row.p95_latency_ms,
+    errorCount: Number(row.error_count),
+  }));
+};
+
 export const getTracesGroupedBySessionId = async (
   projectId: string,
   filter: FilterState,

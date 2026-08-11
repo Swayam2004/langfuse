@@ -1,3 +1,4 @@
+import { agentFleetScenario } from "./agent-fleet";
 import { agentTimelineScenario } from "./agent-timeline";
 import { annotationQueueScenario } from "./annotation-queue";
 import { deepChainScenario } from "./deep-chain";
@@ -6,6 +7,7 @@ import { manyTracesScenario } from "./many-traces";
 import { outlierTrafficScenario } from "./outlier-traffic";
 import { scoredTracesScenario } from "./scored-traces";
 import { sessionShapesScenario } from "./session-shapes";
+import { skillsScenario } from "./skills";
 import { supportAgentScenario } from "./support-agent";
 import { traceTreeScenario } from "./trace-tree";
 import { ScenarioDefinition } from "./types";
@@ -24,6 +26,8 @@ export const scenarios: Record<string, ScenarioDefinition> = {
   "session-shapes": sessionShapesScenario,
   "annotation-queue": annotationQueueScenario,
   "support-agent": supportAgentScenario,
+  "agent-fleet": agentFleetScenario,
+  skills: skillsScenario,
 };
 
 export * from "./types";

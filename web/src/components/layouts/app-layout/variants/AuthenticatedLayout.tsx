@@ -36,8 +36,6 @@ import dynamic from "next/dynamic";
 import { ControlledFeaturePreviewModal } from "@/src/features/feature-previews/components/ControlledFeaturePreviewModal";
 import { InAppAgentWindowHost } from "@/src/features/in-app-agent/components/InAppAgentWindowHost";
 import { useV4UpgradeUiEnabled } from "@/src/features/v4-migration/useV4UpgradeUiEnabled";
-import { api } from "@/src/utils/api";
-import { usePlan } from "@/src/features/entitlements/hooks";
 import { env } from "@/src/env.mjs";
 import useLocalStorage from "@/src/components/useLocalStorage";
 import { usePostHogClientCapture } from "@/src/features/posthog-analytics/usePostHogClientCapture";
@@ -272,7 +270,6 @@ function ConnectedAppSidebar({
 }) {
   const { isMobile } = useSidebar();
   const v4UpgradeUiEnabled = useV4UpgradeUiEnabled();
-  const plan = usePlan();
   const capture = usePostHogClientCapture();
   const session = useSession();
   const { organization, project } = useQueryProjectOrOrganization();
@@ -283,53 +280,6 @@ function ConnectedAppSidebar({
   const [dismissedNotificationIds, setDismissedNotificationIds] =
     useLocalStorage<string[]>(DISMISSED_SIDEBAR_NOTIFICATIONS_KEY, []);
 
-  const backgroundMigrationStatus = api.backgroundMigrations.status.useQuery(
-    undefined,
-    {
-      refetchOnMount: false,
-      refetchOnWindowFocus: false,
-      refetchOnReconnect: false,
-      enabled: !isLangfuseCloud,
-      throwOnError: false,
-    },
-  );
-
-  const checkUpdate = api.public.checkUpdate.useQuery(undefined, {
-    refetchOnMount: false,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    enabled: !isLangfuseCloud,
-    throwOnError: false,
-  });
-
-  const selfHostedPlan =
-    plan === "self-hosted:pro" || plan === "self-hosted:enterprise"
-      ? plan
-      : "oss";
-
-  const versionState: ComponentProps<typeof AppSidebar>["versionState"] =
-    isLangfuseCloud
-      ? { deployment: "cloud" }
-      : {
-          deployment: "self-hosted",
-          plan: selfHostedPlan,
-          release: checkUpdate.data?.updateType
-            ? {
-                status: "update-available",
-                updateType: checkUpdate.data.updateType,
-                latestRelease: checkUpdate.data.latestRelease,
-              }
-            : { status: "current" },
-          migration:
-            backgroundMigrationStatus.data &&
-            backgroundMigrationStatus.data.status !== "FINISHED"
-              ? {
-                  status: "in-progress",
-                  phase: backgroundMigrationStatus.data.status.toLowerCase(),
-                }
-              : { status: "idle" },
-        };
-
   return (
     <AppSidebar
       navItems={navItems}
@@ -337,7 +287,6 @@ function ConnectedAppSidebar({
       user={user}
       userMenuItems={userMenuItems}
       isMobile={isMobile}
-      versionState={versionState}
       v4UpgradeUiEnabled={v4UpgradeUiEnabled}
       notificationState={{
         dismissedIds: dismissedNotificationIds,
