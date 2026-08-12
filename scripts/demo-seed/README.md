@@ -36,9 +36,9 @@ so an already-seeded trace is skipped, not duplicated.
 
 ## Setup (Windows work laptop)
 
-1. **Get the code onto the laptop.** Either `git pull`, or extract a zip
-   containing at least `scripts/demo-seed/` (see the zip-transfer pattern
-   from prior sessions if pulling isn't set up here).
+1. **Get the code onto the laptop.** Either `git pull`, or extract a zip (see
+   [Zip-transfer workflow](#zip-transfer-workflow-personal--work-laptop)
+   below if pulling isn't set up here).
 
 2. **Open Git Bash** (or PowerShell — adjust activation command below) and
    go to the folder:
@@ -90,3 +90,64 @@ to process the queued events before checking the UI.
 2. Register it in `SCENARIOS` in `seed.py`.
 3. Use `lib/otel_seed.py`'s `ObservationSpec`/`TraceSpec`/`seed_trace` — don't
    hand-roll OTel span code per scenario.
+
+## Zip-transfer workflow (personal → work laptop)
+
+Two disconnected repos, no shared git remote: the personal laptop pushes to
+`fork`/`origin` on GitHub; the Windows work laptop is a separate repo on
+Azure DevOps with no Docker/local-DB access, behind a corporate
+TLS-inspection proxy. Work happens on the personal laptop, gets zipped,
+manually transferred, extracted and committed on the work laptop.
+
+**What to include in the zip** — beyond `scripts/demo-seed/` itself, always
+include:
+
+- `web/package.json` — the work laptop builds `web` locally; a dependency
+  added on the personal laptop (e.g. `rxjs`) is otherwise silently missing
+  there until the next successful `git pull`.
+- `pnpm-lock.yaml` — a `package.json` change without a matching lockfile
+  update breaks `pnpm install --frozen-lockfile` on the other machine.
+
+1. **Scope precisely.** Check exactly what's changed for every path being
+   transferred, not a blind `git add -A`:
+
+   ```bash
+   git status --short scripts/demo-seed/ web/package.json pnpm-lock.yaml
+   ```
+
+   Re-run this immediately before zipping, every time — other sessions may
+   be working against the same checkout concurrently and can touch these
+   paths without your knowledge.
+
+2. **Zip it**, staged in the repo's own gitignored `.scratch/` folder
+   (retrievable via a normal file manager, unlike a session-scoped
+   scratchpad):
+
+   ```bash
+   mkdir -p .scratch
+   zip -r -X .scratch/demo-seed.zip scripts/demo-seed/ web/package.json pnpm-lock.yaml
+   ```
+
+   `-X` strips metadata irrelevant across platforms. Before zipping, verify
+   no stray `.env`/`.venv`/`__pycache__` got swept in
+   (`find scripts/demo-seed -type f`) — those are gitignored but zip doesn't
+   respect `.gitignore` on its own.
+
+3. **Hand the zip to the user** for manual transfer to the work laptop.
+
+4. **On the work laptop, in Git Bash, from the repo root**:
+
+   ```bash
+   git status                          # confirm nothing in-progress would get clobbered
+   unzip -o /path/to/demo-seed.zip -d .
+   git status --short                  # confirm only the intended paths changed
+   ```
+
+   If `package.json`/`pnpm-lock.yaml` changed, reinstall before building:
+
+   ```bash
+   pnpm install --frozen-lockfile
+   ```
+
+5. **Commit there** with a message matching the personal-laptop commit so
+   both laptops stay in sync.

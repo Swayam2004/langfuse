@@ -1,5 +1,5 @@
 import { type GetServerSideProps } from "next";
-import { LangfuseIcon } from "@/src/components/design-system/LangfuseIcon/LangfuseIcon";
+import { DeloitteLogo } from "@/src/components/design-system/DeloitteLogo/DeloitteLogo";
 import { Button } from "@/src/components/ui/button";
 import {
   Form,
@@ -785,7 +785,7 @@ export default function SignIn({
     return (
       <>
         <Head>
-          <title>Sign in | Langfuse</title>
+          <title>Sign in | Deloitte AgentOps</title>
         </Head>
         <Spinner message={`Signing in as ${PREVIEW_DEMO_USER_EMAIL}`} />
       </>
@@ -795,12 +795,12 @@ export default function SignIn({
   return (
     <>
       <Head>
-        <title>Sign in | Langfuse</title>
+        <title>Sign in | Deloitte AgentOps</title>
       </Head>
       <div className="flex flex-1 flex-col py-6 sm:min-h-full sm:justify-center sm:px-6 sm:py-12 lg:px-8">
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
           <div className="mx-auto w-fit">
-            <LangfuseIcon />
+            <DeloitteLogo />
           </div>
           <h2 className="text-primary mt-4 text-center text-2xl leading-9 font-bold tracking-tight">
             Sign in to your account
@@ -812,7 +812,7 @@ export default function SignIn({
             If you are experiencing issues signing in, please force refresh this
             page (CMD + SHIFT + R) or clear your browser cache.{" "}
             <a
-              href="mailto:support@langfuse.com"
+              href="mailto:placeholder@deloitte.com"
               className="text-link hover:text-link-hover cursor-pointer text-xs font-bold whitespace-nowrap"
             >
               (contact us)

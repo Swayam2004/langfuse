@@ -7,7 +7,7 @@ export default function OnboardingPage() {
   return (
     <>
       <Head>
-        <title>Onboarding | Langfuse</title>
+        <title>Onboarding | Deloitte AgentOps</title>
       </Head>
       <OnboardingSurvey />
     </>

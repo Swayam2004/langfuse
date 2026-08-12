@@ -175,7 +175,8 @@ export const CreateExperimentsForm = ({
                   via User Interface
                 </CardTitle>
                 <CardDescription>
-                  Test single prompts and model configurations via Langfuse UI.
+                  Test single prompts and model configurations via the Deloitte
+                  AgentOps UI.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -219,14 +220,15 @@ export const CreateExperimentsForm = ({
                 </CardTitle>
                 <CardDescription>
                   Set up an experiment webhook to start remote experiments from
-                  Langfuse. Your service receives the selected dataset and run
-                  config, executes the experiment, and posts results back.
+                  Deloitte AgentOps. Your service receives the selected dataset
+                  and run config, executes the experiment, and posts results
+                  back.
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <ul className="text-muted-foreground list-disc space-y-2 pl-4 text-sm">
                   <li>Run custom evaluation logic in your service</li>
-                  <li>Keep experiment results in Langfuse</li>
+                  <li>Keep experiment results in Deloitte AgentOps</li>
                 </ul>
                 {!fixedDatasetId ? (
                   <div className="mt-4 space-y-2">

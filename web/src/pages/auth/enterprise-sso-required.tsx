@@ -139,7 +139,7 @@ export default function EnterpriseSsoRequiredPage() {
   return (
     <>
       <Head>
-        <title>Enterprise SSO Required | Langfuse</title>
+        <title>Enterprise SSO Required | Deloitte AgentOps</title>
       </Head>
       <div className="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
@@ -193,10 +193,10 @@ export default function EnterpriseSsoRequiredPage() {
               <br />
               Contact{" "}
               <a
-                href="mailto:support@langfuse.com"
+                href="mailto:placeholder@deloitte.com"
                 className="text-link hover:text-link-hover"
               >
-                support@langfuse.com
+                placeholder@deloitte.com
               </a>{" "}
               if this keeps happening.
             </div>
@@ -214,10 +214,10 @@ export default function EnterpriseSsoRequiredPage() {
         <div className="text-muted-foreground mt-4 text-center text-xs">
           Need help? Contact{" "}
           <a
-            href="mailto:support@langfuse.com"
+            href="mailto:placeholder@deloitte.com"
             className="text-link hover:text-link-hover"
           >
-            support@langfuse.com
+            placeholder@deloitte.com
           </a>
           .
         </div>

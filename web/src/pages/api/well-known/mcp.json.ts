@@ -11,7 +11,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   const payload = {
     $schema:
       "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-    title: "Langfuse",
+    title: "Deloitte AgentOps",
     description: "Use Langfuse over MCP.",
     websiteUrl: "https://langfuse.com",
     repository: {

@@ -347,7 +347,7 @@ export const VariableMappingCard = ({
                               <div className="flex items-start gap-2">
                                 <VariableMappingDescription
                                   title="Object"
-                                  description="Langfuse object to retrieve the data from."
+                                  description="Deloitte AgentOps object to retrieve the data from."
                                   href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                                 />
                                 <FormItem className="w-2/3">
@@ -408,7 +408,7 @@ export const VariableMappingCard = ({
                                   <div className="flex items-start gap-2">
                                     <VariableMappingDescription
                                       title="Object Name"
-                                      description="Name of the Langfuse object to retrieve the data from."
+                                      description="Name of the Deloitte AgentOps object to retrieve the data from."
                                       href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                                     />
                                     <FormItem className="w-2/3">
@@ -504,7 +504,7 @@ export const VariableMappingCard = ({
                               <div className="flex items-start gap-2">
                                 <VariableMappingDescription
                                   title="Object Field"
-                                  description="Field on the Langfuse object to insert into the template."
+                                  description="Field on the Deloitte AgentOps object to insert into the template."
                                   href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
                                 />
                                 <FormItem className="w-2/3">
